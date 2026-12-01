@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0A0A0C;
+  --color-charcoal: #141418;
+  --color-charcoal-elevated: #1B1B21;
+  --color-platinum: #E2E8F0;
+  --color-chrome: #F8FAFC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0A0A0C;
+    color: #F1F5F9;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Metallic chrome text shimmer for luxury display titles */
+.text-chrome-gradient {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 42%, #94A3B8 72%, #F8FAFC 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Seamless integration for white-ground metallic logo on dark obsidian surfaces */
+.coter-logo-inverted {
+  filter: brightness(1.04) contrast(1.22) invert(1);
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Coter Luggage — Coter Smart Luggage Indonesia",
+  "description": "Coter Luggage (Coter Smart Luggage) menghadirkan koper pintar layar Maps 6 inci: COTER Premium (5 pilihan warna) dan COTER Exclusive koper elektrik motor mini yang bisa dikendarai (baterai ≤100 Wh aman kabin).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
