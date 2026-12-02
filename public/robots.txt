@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: https://coterluggageofficial.coter-luggage-official.workers.dev/sitemap.xml
+
