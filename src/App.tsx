@@ -4,6 +4,7 @@ import { HeroSection } from './components/HeroSection';
 import { ProductCatalogSection } from './components/ProductCatalogSection';
 import { TechSafetySection } from './components/TechSafetySection';
 import { InteractiveLabSection } from './components/InteractiveLabSection';
+import { BlogSeoSection } from './components/BlogSeoSection';
 import { ComparisonAndFaqSection } from './components/ComparisonAndFaqSection';
 import { FooterAndModals } from './components/FooterAndModals';
 
@@ -31,6 +32,7 @@ export default function App() {
         />
         <TechSafetySection />
         <InteractiveLabSection />
+        <BlogSeoSection />
         <ComparisonAndFaqSection />
       </main>
       <FooterAndModals />
