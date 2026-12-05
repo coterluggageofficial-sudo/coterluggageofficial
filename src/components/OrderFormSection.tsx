@@ -301,9 +301,82 @@ export function OrderFormSection() {
             />
           </div>
 
-          <div>
+                    <div>
             <label className="block text-sm font-semibold text-white mb-2">
               7. Pilihan Metode Pembayaran
             </label>
             <select
               value={paymentMethod}
+              onChange={(e) => setPaymentMethod(e.target.value)}
+              className="w-full rounded-xl bg-[#0E0E12] border border-white/20 px-4 py-3.5 text-base text-white focus:outline-none focus:border-white"
+            >
+              <option value="Transfer Bank (BCA / Mandiri / BRI)">
+                Transfer Bank Resmi (BCA / Mandiri / BRI)
+              </option>
+              <option value="QRIS Official COTER">QRIS Official COTER</option>
+              <option value="Invoice Perusahaan / B2B">Invoice Perusahaan / B2B</option>
+            </select>
+          </div>
+
+          <div className="pt-4 border-t border-white/10 space-y-3">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-white text-[#0A0A0C] px-6 py-4 text-base font-bold hover:bg-[#E2E8F0] transition"
+            >
+              <span>
+                {selectedSeries === 'exclusive'
+                  ? 'Amankan Kuota Limited Edition via WhatsApp'
+                  : 'Kirim Pesanan & Bayar via WhatsApp (089525919988)'}
+              </span>
+            </a>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a
+                href={mailtoUrl}
+                className="w-full flex items-center justify-center rounded-xl bg-[#1E1E24] border border-white/20 text-white px-5 py-3.5 text-sm sm:text-base font-semibold hover:bg-white/10 transition"
+              >
+                Kirim Pesanan via Email Resmi
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setShowPaymentGuide((prev) => !prev)}
+                className="w-full flex items-center justify-center rounded-xl bg-[#1E1E24] border border-white/20 text-white px-5 py-3.5 text-sm sm:text-base font-semibold hover:bg-white/10 transition cursor-pointer"
+              >
+                {showPaymentGuide
+                  ? 'Tutup Panduan Pembayaran ▲'
+                  : 'Lihat Alur Pembayaran Resmi ▼'}
+              </button>
+            </div>
+          </div>
+
+          {showPaymentGuide && (
+            <div className="rounded-xl bg-[#0E0E12] border border-white/15 p-5 text-sm sm:text-base text-[#CBD5E1] space-y-2 leading-relaxed">
+              <p className="font-semibold text-white">
+                Alur Reservasi &amp; Pembayaran Aman Coter Luggage Official:
+              </p>
+              <p>
+                1. Untuk <strong>COTER Exclusive (Limited Edition)</strong>, tim admin akan
+                mengonfirmasi ketersediaan slot batch / status Priority Member Anda terlebih
+                dahulu sebelum penerbitan tagihan.
+              </p>
+              <p>
+                2. Admin resmi COTER (<code>089525919988</code> /{' '}
+                <code>coter.luggage.official@gmail.com</code>) akan mengirimkan{' '}
+                <strong>Invoice Resmi</strong> beserta total harga, ongkos kirim berasuransi
+                sesuai titik Google Maps Anda, dan nomor rekening / kode QRIS resmi perusahaan.
+              </p>
+              <p>
+                3. Setelah pembayaran terverifikasi, unit koper pintar dikirim dari Karawang
+                dengan garansi resmi 1 tahun dan nomor resi pelacakan.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
