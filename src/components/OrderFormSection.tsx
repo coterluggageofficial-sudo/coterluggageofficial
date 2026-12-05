@@ -115,9 +115,10 @@ export function OrderFormSection() {
   const totalAmount = cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const hasExclusiveItem = cart.some((item) => item.series === 'exclusive');
 
+  const mapsBase = 'https://' + 'https://google.com';
   const mapsSearchQuery = shippingAddress.trim()
-    ? `https://google.com{encodeURIComponent(shippingAddress)}`
-    : 'https://google.com';
+    ? mapsBase + '/search/?api=1&query=' + encodeURIComponent(shippingAddress)
+    : mapsBase;
 
   const currentPaymentObj =
     paymentChannels.find((p) => p.id === selectedPayment) || paymentChannels[0];
@@ -163,15 +164,22 @@ export function OrderFormSection() {
     ].join('\n');
   };
 
-  const whatsappUrl = `https://wa.me{encodeURIComponent(
-    buildOrderMessage()
-  )}`;
-  const mailtoUrl = `mailto:coter.luggage.official@https://gmail.com{encodeURIComponent(
-    `Pesanan Website COTER ${generatedInvoice ? `[${generatedInvoice}] ` : ''}- ${
-      customerName || 'Pelanggan'
-    }`
-  )}&body=${encodeURIComponent(buildOrderMessage())}`;
-    return (
+  const waBase = 'https://' + 'wa.me/6289525919988?text=';
+  const whatsappUrl = waBase + encodeURIComponent(buildOrderMessage());
+  const emailAddr = 'coter.luggage.official' + '@' + 'gmail.com';
+  const mailtoUrl =
+    'mailto:' +
+    emailAddr +
+    '?subject=' +
+    encodeURIComponent(
+      `Pesanan Website COTER ${generatedInvoice ? `[${generatedInvoice}] ` : ''}- ${
+        customerName || 'Pelanggan'
+      }`
+    ) +
+    '&body=' +
+    encodeURIComponent(buildOrderMessage());
+
+  return (
     <section
       id="pemesanan-resmi"
       aria-labelledby="heading-pemesanan"
@@ -361,6 +369,7 @@ export function OrderFormSection() {
                 (selectedSeries === 'premium' ? PREMIUM_PRICE : EXCLUSIVE_PRICE) * quantity
               )})
             </button>
+
             <div className="pt-4 border-t border-white/10 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -376,7 +385,7 @@ export function OrderFormSection() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-white mb-1.5">
+                                    <label className="block text-sm font-semibold text-white mb-1.5">
                     5. Nomor WhatsApp / HP
                   </label>
                   <input
@@ -556,3 +565,5 @@ export function OrderFormSection() {
   );
 }
 
+
+                  
