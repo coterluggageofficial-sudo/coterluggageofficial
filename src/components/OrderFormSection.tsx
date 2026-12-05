@@ -136,82 +136,174 @@ export function OrderFormSection() {
           </div>
         </div>
 
-        <div className="rounded-2xl bg-[#141418] border border-white/15 p-6 sm:p-10 shadow-2xl">
-          <div className="space-y-6">
-            <div>
-              <label className="block text-sm font-semibold text-white mb-3">
-                1. Pilih Seri Koper Pintar
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {productOptions.map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    onClick={() => handleSeriesChange(option.id as 'premium' | 'exclusive')}
-                    className={`p-4 rounded-xl border text-left transition cursor-pointer ${
+        <div className="rounded-2xl bg-[#141418] border border-white/15 p-6 sm:p-10 shadow-2xl space-y-6">
+          <div>
+            <label className="block text-sm font-semibold text-white mb-3">
+              1. Pilih Seri Koper Pintar
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {productOptions.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => handleSeriesChange(option.id as 'premium' | 'exclusive')}
+                  className={`p-4 rounded-xl border text-left transition cursor-pointer ${
+                    selectedSeries === option.id
+                      ? 'bg-white text-[#0A0A0C] border-white font-semibold'
+                      : 'bg-[#0E0E12] text-[#E2E8F0] border-white/15 hover:border-white/40'
+                  }`}
+                >
+                  <span
+                    className={`inline-block text-[10px] font-bold tracking-wider px-2 py-0.5 rounded mb-2 ${
                       selectedSeries === option.id
-                        ? 'bg-white text-[#0A0A0C] border-white font-semibold'
-                        : 'bg-[#0E0E12] text-[#E2E8F0] border-white/15 hover:border-white/40'
+                        ? 'bg-[#0A0A0C] text-white'
+                        : 'bg-white/10 text-[#CBD5E1]'
                     }`}
                   >
-                    <span
-                      className={`inline-block text-[10px] font-bold tracking-wider px-2 py-0.5 rounded mb-2 ${
-                        selectedSeries === option.id
-                          ? 'bg-[#0A0A0C] text-white'
-                          : 'bg-white/10 text-[#CBD5E1]'
-                      }`}
-                    >
-                      {option.badge}
-                    </span>
-                    <div className="text-base font-bold">
-                      {option.id === 'premium' ? 'COTER Premium Series' : 'COTER Exclusive Series'}
-                    </div>
-                    <div
-                      className={`text-xs mt-1 ${
-                        selectedSeries === option.id ? 'text-[#334155]' : 'text-[#94A3B8]'
-                      }`}
-                    >
-                      {option.id === 'premium'
-                        ? 'Smart Luggage dengan Layar Maps 6"'
-                        : 'Edisi Terbatas • Koper Elektrik Motor Mini'}
-                    </div>
-                  </button>
-                ))}
+                    {option.badge}
+                  </span>
+                  <div className="text-base font-bold">
+                    {option.id === 'premium' ? 'COTER Premium Series' : 'COTER Exclusive Series'}
+                  </div>
+                  <div
+                    className={`text-xs mt-1 ${
+                      selectedSeries === option.id ? 'text-[#334155]' : 'text-[#94A3B8]'
+                    }`}
+                  >
+                    {option.id === 'premium'
+                      ? 'Smart Luggage dengan Layar Maps 6"'
+                      : 'Edisi Terbatas • Koper Elektrik Motor Mini'}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {selectedSeries === 'exclusive' && (
+            <div className="rounded-xl bg-[#0E0E12] border border-white/25 p-4 sm:p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-white">
+                  ★ AKSES KHUSUS COTER EXCLUSIVE (LIMITED EDITION)
+                </span>
+                <span className="text-xs text-[#94A3B8]">Kuota Batch Terbatas</span>
               </div>
+              <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                COTER Exclusive diproduksi secara terbatas dan dibuka pada jadwal rilis tertentu
+                atau khusus bagi <strong>Priority Member COTER</strong>. Pilih jalur reservasi Anda:
+              </p>
+              <select
+                aria-label="Pilih Jalur Akses Limited Edition"
+                value={exclusiveAccess}
+                onChange={(e) => setExclusiveAccess(e.target.value)}
+                className="w-full rounded-xl bg-[#141418] border border-white/20 px-4 py-3 text-sm sm:text-base text-white focus:outline-none focus:border-white"
+              >
+                {exclusiveAccessOptions.map((access) => (
+                  <option key={access} value={access}>
+                    {access}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-semibold text-white mb-2">
+                2. Pilih Warna ({currentProduct.colors.length} Tersedia)
+              </label>
+              <select
+                value={selectedColor}
+                onChange={(e) => setSelectedColor(e.target.value)}
+                className="w-full rounded-xl bg-[#0E0E12] border border-white/20 px-4 py-3.5 text-base text-white focus:outline-none focus:border-white"
+              >
+                {currentProduct.colors.map((color) => (
+                  <option key={color} value={color}>
+                    {color}
+                  </option>
+                ))}
+              </select>
             </div>
 
-            {selectedSeries === 'exclusive' && (
-              <div className="rounded-xl bg-[#0E0E12] border border-white/25 p-4 sm:p-5 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-white">
-                    ★ AKSES KHUSUS COTER EXCLUSIVE (LIMITED EDITION)
-                  </span>
-                  <span className="text-xs text-[#94A3B8]">Kuota Batch Terbatas</span>
-                </div>
-                <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
-                  COTER Exclusive diproduksi secara terbatas dan dibuka pada jadwal rilis tertentu
-                  atau khusus bagi <strong>Priority Member COTER</strong>. Pilih jalur reservasi
-                  Anda:
-                </p>
-                <select
-                  aria-label="Pilih Jalur Akses Limited Edition"
-                  value={exclusiveAccess}
-                  onChange={(e) => setExclusiveAccess(e.target.value)}
-                  className="w-full rounded-xl bg-[#141418] border border-white/20 px-4 py-3 text-sm sm:text-base text-white focus:outline-none focus:border-white"
+            <div>
+              <label className="block text-sm font-semibold text-white mb-2">
+                3. Jumlah Unit
+              </label>
+              <div className="flex items-center rounded-xl bg-[#0E0E12] border border-white/20 overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  className="px-5 py-3.5 text-lg font-bold text-white hover:bg-white/10 cursor-pointer"
                 >
-                  {exclusiveAccessOptions.map((access) => (
-                    <option key={access} value={access}>
-                      {access}
-                    </option>
-                  ))}
-                </select>
+                  −
+                </button>
+                <span className="flex-1 text-center text-base font-semibold text-white">
+                  {quantity} Unit
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => q + 1)}
+                  className="px-5 py-3.5 text-lg font-bold text-white hover:bg-white/10 cursor-pointer"
+                >
+                  +
+                </button>
               </div>
-            )}
+            </div>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-sm font-semibold text-white mb-2">
-                  2. Pilih Warna ({currentProduct.colors.length} Tersedia)
-                </label>
-                <select
-                  value={selectedColor}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-semibold text-white mb-2">
+                4. Nama Lengkap Pemesan
+              </label>
+              <input
+                type="text"
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+                placeholder="Contoh: Budi Santoso"
+                className="w-full rounded-xl bg-[#0E0E12] border border-white/20 px-4 py-3.5 text-base text-white placeholder-[#64748B] focus:outline-none focus:border-white"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-white mb-2">
+                5. Nomor WhatsApp / HP Aktif
+              </label>
+              <input
+                type="tel"
+                value={customerPhone}
+                onChange={(e) => setCustomerPhone(e.target.value)}
+                placeholder="Contoh: 081234567890"
+                className="w-full rounded-xl bg-[#0E0E12] border border-white/20 px-4 py-3.5 text-base text-white placeholder-[#64748B] focus:outline-none focus:border-white"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label className="block text-sm font-semibold text-white">
+                6. Alamat Lengkap &amp; Spesifik Pengiriman (Jalan, No. Rumah, Kecamatan, Kota, Kode Pos)
+              </label>
+              <a
+                href={mapsSearchQuery}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-semibold text-white underline underline-offset-4 hover:text-[#CBD5E1]"
+              >
+                Cek &amp; Tandai Titik di Google Maps ↗
+              </a>
+            </div>
+            <textarea
+              rows={3}
+              value={shippingAddress}
+              onChange={(e) => setShippingAddress(e.target.value)}
+              placeholder="Contoh: Jl. Tuparev No. 12, RT 02/RW 05, Kel. Nagasari, Kec. Karawang Barat, Kab. Karawang, Jawa Barat 41312"
+              className="w-full rounded-xl bg-[#0E0E12] border border-white/20 px-4 py-3 text-base text-white placeholder-[#64748B] focus:outline-none focus:border-white"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-white mb-2">
+              7. Pilihan Metode Pembayaran
+            </label>
+            <select
+              value={paymentMethod}
