@@ -20,7 +20,7 @@ export function HeroSection() {
           {/* Left Editorial Column */}
           <div className="lg:col-span-5 flex flex-col justify-center">
             <p className="text-xs font-medium tracking-[0.24em] text-[#CBD5E1] uppercase">
-              {HERO_DATA.eyebrow}
+              COTER LUGGAGE OFFICIAL INDONESIA
             </p>
 
             <h1 className="font-display mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-5xl font-semibold leading-[1.15] tracking-wide text-chrome-gradient">
@@ -32,9 +32,9 @@ export function HeroSection() {
             </p>
 
             <p className="mt-3 text-sm leading-relaxed text-slate-400 max-w-xl">
-              Coter Luggage menghadirkan pilihan koper pintar berteknologi tinggi: mulai dari
-              koper pelacak GPS Maps hingga koper elektrik motor mini yang aman untuk kabin pesawat
-              sesuai regulasi IATA.
+              Coter Luggage Official menghadirkan pilihan koper pintar berteknologi tinggi: mulai
+              dari koper pelacak GPS Maps hingga koper elektrik motor mini yang aman untuk kabin
+              pesawat sesuai regulasi IATA.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5">
