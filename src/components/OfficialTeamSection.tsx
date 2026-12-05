@@ -2,31 +2,31 @@ const teamMembers = [
   {
     name: 'Alya Sabita',
     role: 'CEO (Chief Executive Officer — Brand & Vision)',
-    photo: '/tim-1.png',
+    photo: '/tim 1.png',
     bio: 'Memimpin arah strategis Coter Luggage Official dan memastikan standar kualitas produk smart luggage di Indonesia.',
   },
   {
     name: 'Desni Anriyepna Butar Butar',
     role: 'CPO (Chief Product Officer — Quality & Innovation)',
-    photo: '/tim-2.png',
+    photo: '/tim 2.png',
     bio: 'Mengawasi inovasi layar navigasi Maps 6 inci, performa motor elektrik, serta sertifikasi baterai kabin ≤ 100 Wh.',
   },
   {
     name: 'Madinatul Musyarofah Al Ansyariah',
     role: 'COO (Chief Operating Officer — Customer & Logistics)',
-    photo: '/tim-3.png',
+    photo: '/tim 3.png',
     bio: 'Mengelola layanan pelanggan, kuota Limited Edition COTER Exclusive, dan pengiriman berasuransi dari Karawang.',
   },
   {
     name: 'Nabila Maulidia',
     role: 'CFO (Chief Financial Officer — Finance & Verification)',
-    photo: '/tim-4.png',
+    photo: '/tim 4.png',
     bio: 'Bertanggung jawab atas penerbitan invoice resmi, verifikasi pembayaran QRIS/DANA/Bank, serta administrasi garansi 1 tahun.',
   },
   {
     name: 'Sofi Nurazizah Yahya',
     role: 'CMO (Chief Marketing Officer — Digital & Partnership)',
-    photo: '/tim-5.png',
+    photo: '/tim 5.png',
     bio: 'Mengelola strategi pemasaran digital, kemitraan korporat (B2B), serta kanal resmi Instagram dan TikTok COTER.',
   },
 ];
