@@ -1,7 +1,6 @@
 import { ArrowDownRight, MessageCircle } from 'lucide-react';
 import { HERO_DATA } from '../data/coterData';
 import { buildWhatsAppUrl } from '../utils/coterLogic';
-import { ResilientImage } from './ResilientImage';
 
 export function HeroSection() {
   return (
@@ -62,12 +61,12 @@ export function HeroSection() {
           <div className="lg:col-span-7">
             <figure className="overflow-hidden rounded-xl border border-[#E2E8F0]/15 bg-[#141418] p-2 sm:p-3">
               <div className="overflow-hidden rounded-lg bg-[#1B1B21]">
-                <ResilientImage
+                <img
                   src={HERO_DATA.comparisonImage}
                   alt={HERO_DATA.comparisonAlt}
-                  fallbackTitle={HERO_DATA.comparisonFigcaption}
-                  className="aspect-[16/10] w-full"
-                  imgClassName="h-full w-full object-cover"
+                  loading="eager"
+                  fetchPriority="high"
+                  className="aspect-[16/10] w-full h-full object-cover"
                 />
               </div>
               <figcaption className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-1 text-xs text-slate-300">
