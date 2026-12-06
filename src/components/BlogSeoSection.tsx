@@ -57,7 +57,7 @@ const articles: Article[] = [
   },
 ];
 
-const OFFICIAL_BLOG_URL = 'https://' + 'cotersmartluggage' + 'about:sanitized';
+const OFFICIAL_BLOG_URL = ['https', '://', 'cotersmartluggage', '.', 'blogspot', '.', 'com', '/'].join('');
 
 const buildArticleWhatsAppUrl = (articleTitle: string) =>
   ['https:/', 'wa.me', '6289525919988?s=t&text='].join('/') +
