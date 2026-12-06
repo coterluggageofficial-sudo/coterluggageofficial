@@ -1,9 +1,47 @@
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, ExternalLink, ShieldCheck } from 'lucide-react';
 import { COMPARISON_ROWS, FAQ_ITEMS } from '../data/coterData';
 
+const ENGINEERING_FAQ_ITEMS = [
+  {
+    id: 'kekuatan-rangka-dan-daya-angkut-110kg',
+    category: 'Struktur Mekanik & Beban',
+    question: 'Apakah koper elektrik COTER Exclusive benar-benar kuat diduduki orang dewasa beserta isi pakaian di dalamnya?',
+    answer:
+      'Ya, terukur secara rekayasa mekanik. COTER Exclusive menggunakan rangka internal 6-Series Aviation-Grade Aluminum Alloy (paduan aluminium kelas penerbangan) yang menyatu langsung dengan sasis poros bawah dan cangkang Bayer PC+ABS tahan tekanan. Dengan berat kosong 9,4 kg (dimensi kabin 20 inci: 550 × 360 × 240 mm), koper ini memiliki kapasitas daya angkut maksimal hingga 110 kg—mampu menopang pengendara dewasa (75–85 kg) sekaligus isi pakaian (15–20 kg) tanpa melengkung.',
+  },
+  {
+    id: 'geometri-roda-depan-belakang-anti-jomplang',
+    category: 'Desain Roda & Stabilitas',
+    question: 'Mengapa ukuran dan posisi roda depan berbeda dengan roda belakang, dan apakah aman dari risiko jomplang atau copot?',
+    answer:
+      'Konfigurasi ini mengikuti hukum fisika titik berat (Center of Gravity) kendaraan mikro. Saat pengendara duduk di atas koper, sekitar 65%–70% titik berat tubuh bertumpu di bagian tengah ke belakang. Oleh karena itu, roda belakang dirancang dengan poros ganda (dual rear wheels) dan tapak lebar yang menempel pada as baja pejal (solid steel axle) anti-copot untuk mencegah miring/jungkir, sementara roda depan berfungsi sebagai roda kemudi dan motor penggerak 250W agar sudut belok tetap lincah di lorong bandara.',
+  },
+  {
+    id: 'aturan-kabin-vs-bagasi-tercatat-iata',
+    category: 'Regulasi Bandara & Maskapai',
+    question: 'Bagaimana jika berat total koper elektrik + isi baju melebihi batas bagasi kabin 7 kg maskapai?',
+    answer:
+      'Sesuai regulasi keselamatan penerbangan sipil internasional (IATA & FAA), koper pintar/elektrik dengan baterai removable 37V / 1.980 mAh (73,26 Wh ≤ 100 Wh) tetap 100% legal dibawa terbang. Jika total berat melebihi kuota kabin 7 kg maskapai, penumpang cukup melepas modul baterai 73,26 Wh dari slotnya dalam 5 detik: bodi koper (tanpa baterai) masuk ke Bagasi Tercatat (Checked Baggage), sedangkan modul baterai 73,26 Wh dibawa oleh penumpang ke dalam kabin pesawat.',
+  },
+];
+
+const OFFICIAL_REGULATION_SOURCES = [
+  {
+    title: 'IATA — Lithium Battery & Smart Luggage Guidance (Resmi Internasional)',
+    url: ['https', '://', 'www.iata.org/en/programs/cargo/dgr/lithium-batteries/'].join(''),
+    detail: 'Standar resmi batas energi baterai lithium ≤ 100 Wh dan kewajiban baterai removable.',
+  },
+  {
+    title: 'FAA PackSafe — Smart Bags with Lithium Batteries (Otoritas Penerbangan Sipil)',
+    url: ['https', '://', 'www.faa.gov/hazmat/packsafe/smart-bags'].join(''),
+    detail: 'Prosedur resmi melepas baterai removable ke kabin saat bodi koper masuk bagasi tercatat.',
+  },
+];
+
 export function ComparisonAndFaqSection() {
-  const [openFaqId, setOpenFaqId] = useState<string | null>(FAQ_ITEMS[0].id);
+  const allFaqItems = [...FAQ_ITEMS, ...ENGINEERING_FAQ_ITEMS];
+  const [openFaqId, setOpenFaqId] = useState<string | null>(allFaqItems[0].id);
 
   return (
     <>
@@ -21,7 +59,7 @@ export function ComparisonAndFaqSection() {
               COTER Premium vs COTER Exclusive
             </h2>
             <p className="mt-3 text-base text-slate-300 leading-relaxed">
-              Bandingkan spesifikasi kedua seri Coter Smart Luggage sebelum menentukan teman
+              Bandingkan spesifikasi kedua seri Coter Luggage Official sebelum menentukan teman
               perjalanan Anda.
             </p>
           </div>
@@ -69,19 +107,19 @@ export function ComparisonAndFaqSection() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="text-xs font-medium tracking-[0.24em] text-[#CBD5E1] uppercase">
-              Pertanyaan Umum
+              Pertanyaan Umum &amp; Validasi Teknik
             </p>
             <h2 className="font-display mt-3 text-3xl sm:text-4xl font-semibold text-[#F8FAFC]">
               Informasi Teknis, Regulasi Kabin &amp; Garansi
             </h2>
             <p className="mt-3 text-base text-slate-300">
-              Jawaban lengkap mengenai layar Maps 6&quot;, baterai removable ≤ 100 Wh saat X-Ray,
-              hingga pengiriman seluruh Indonesia.
+              Jawaban terukur mengenai daya angkut rangka aluminium 110 kg, stabilitas roda,
+              baterai removable 73,26 Wh (≤ 100 Wh) saat X-Ray, hingga pengiriman seluruh Indonesia.
             </p>
           </div>
 
           <div className="mt-10 divide-y divide-[#E2E8F0]/10 rounded-xl border border-[#E2E8F0]/15 bg-[#141418]">
-            {FAQ_ITEMS.map((item) => {
+            {allFaqItems.map((item) => {
               const isOpen = openFaqId === item.id;
               return (
                 <div key={item.id} className="px-5 py-4 sm:px-7 sm:py-5">
@@ -119,6 +157,33 @@ export function ComparisonAndFaqSection() {
                 </div>
               );
             })}
+          </div>
+
+          {/* Official Verifiable Aviation References */}
+          <div className="mt-8 rounded-xl border border-[#E2E8F0]/15 bg-[#141418] p-5 sm:p-6">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[#E2E8F0] uppercase mb-3">
+              <ShieldCheck className="h-4 w-4 text-[#CBD5E1]" aria-hidden="true" />
+              <span>Sumber Rujukan Regulasi Penerbangan Resmi (Dapat Ditelusuri)</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {OFFICIAL_REGULATION_SOURCES.map((source) => (
+                <a
+                  key={source.title}
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rounded-lg border border-[#E2E8F0]/10 bg-[#0A0A0C] p-4 hover:border-[#E2E8F0]/40 transition flex flex-col justify-between gap-1.5"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-xs sm:text-sm font-semibold text-[#F8FAFC] group-hover:underline">
+                      {source.title}
+                    </span>
+                    <ExternalLink className="h-3.5 w-3.5 text-slate-400 shrink-0 mt-0.5" aria-hidden="true" />
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">{source.detail}</p>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
