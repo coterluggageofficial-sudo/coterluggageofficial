@@ -14,41 +14,41 @@ const articles: Article[] = [
     id: 'aturan-baterai-koper-elektrik-kabin-pesawat',
     category: 'Regulasi Penerbangan',
     readTime: '4 Menit Baca',
-    date: '5 Desember 2026',
+    date: '1 Desember 2026',
     title: 'Aturan Koper Elektrik dan Koper Pintar Masuk Kabin Pesawat (Standar IATA)',
     excerpt:
-      'Panduan lengkap membawa koper pintar dengan layar Maps maupun koper elektrik motor mini agar lolos pemeriksaan X-Ray dan aman masuk kabin pesawat.',
-    keywords: ['koper pintar aman kabin pesawat', 'baterai removable 100Wh', 'aturan koper elektrik'],
+      'Panduan resmi Coter Luggage Official dalam membawa koper pintar layar Maps maupun koper elektrik motor mini agar lolos pemeriksaan X-Ray dan aman masuk kabin pesawat.',
+    keywords: ['Coter Luggage Official', 'koper pintar aman kabin pesawat', 'baterai removable 100Wh'],
     content: [
       'Membawa koper pintar (smart luggage) maupun koper elektrik yang dapat dikendarai di bandara kini menjadi solusi favorit para traveler modern. Namun, banyak calon pengguna bertanya mengenai regulasi keselamatan penerbangan sipil di Indonesia maupun internasional.',
       'Berdasarkan standar International Air Transport Association (IATA), koper berteknologi baterai diizinkan masuk ke dalam kabin pesawat dengan dua syarat mutlak: pertama, baterai lithium wajib dapat dilepas dengan mudah (removable battery) tanpa alat bantu khusus; kedua, kapasitas daya baterai tidak melebihi 100 Wh (Watt-hour).',
-      'Seluruh lini Coter Smart Luggage—baik seri COTER Premium maupun COTER Exclusive—telah dirancang menggunakan sistem baterai lepas-pasang berkapasitas ≤ 100 Wh. Saat melewati pemeriksaan keamanan X-Ray atau sebelum memasukkan koper ke kompartemen kabin, Anda cukup melepas modul baterai dalam hitungan detik dan menyimpannya di tas jinjing kabin.',
+      'Seluruh lini Coter Luggage Official (Coter Smart Luggage Indonesia)—baik seri COTER Premium maupun COTER Exclusive—telah dirancang menggunakan sistem baterai lepas-pasang berkapasitas ≤ 100 Wh. Saat melewati pemeriksaan keamanan X-Ray atau sebelum memasukkan koper ke kompartemen kabin, Anda cukup melepas modul baterai dalam hitungan detik dan menyimpannya di tas jinjing kabin.',
     ],
   },
   {
     id: 'perbandingan-koper-gps-maps-dan-koper-motor-mini',
     category: 'Panduan Memilih',
     readTime: '5 Menit Baca',
-    date: '5 Desember 2026',
+    date: '1 Desember 2026',
     title: 'COTER Premium vs COTER Exclusive: Mana Koper Pintar Terbaik untuk Gaya Perjalanan Anda?',
     excerpt:
       'Ketahui perbedaan detail antara koper pintar layar Maps 6 inci dan koper skuter elektrik yang bisa dikendarai untuk mengejar jadwal transit bandara.',
-    keywords: ['Coter Smart Luggage', 'koper GPS maps', 'koper motor mini elektrik'],
+    keywords: ['Coter Luggage', 'Coter Smart Luggage', 'koper GPS maps', 'koper motor mini elektrik'],
     content: [
       'Memilih koper pintar yang tepat bergantung pada frekuensi perjalanan dan kebutuhan mobilitas Anda di terminal bandara yang luas.',
       'COTER Premium Series hadir bagi traveler yang mengutamakan keanggunan klasik dan kepraktisan. Dilengkapi layar navigasi Maps 6 inci (14 x 8 cm), tombol kontrol fisik intuitif, port pengisian cepat USB-C, serta 5 pilihan warna berkelas (Hitam, Biru Navy, Abu Silver, Soft Pink, dan Soft Yellow), seri ini sangat ideal untuk perjalanan bisnis singkat maupun liburan keluarga.',
-      'Sementara itu, COTER Exclusive Series dirancang sebagai koper elektrik motor mini yang dapat dikendarai langsung. Dengan setang kontrol akselerasi dan pengereman presisi, kursi ergonomis yang nyaman, lampu indikator LED vertikal, serta dua warna ikonik (Deep Burgundy dan Graphite Grey), seri ini memangkas waktu tempuh antar-gate bandara secara signifikan tanpa menguras tenaga.',
+      'Sementara itu, COTER Exclusive Series dirancang sebagai koper elektrik motor mini edisi terbatas (Limited Edition) yang dapat dikendarai langsung. Dengan setang kontrol akselerasi dan pengereman presisi, kursi ergonomis yang nyaman, lampu indikator LED vertikal, serta dua warna ikonik (Deep Burgundy dan Graphite Grey), seri ini memangkas waktu tempuh antar-gate bandara secara signifikan tanpa menguras tenaga.',
     ],
   },
   {
     id: 'tips-merawat-koper-pintar-dan-baterai-lithium',
     category: 'Perawatan Produk',
     readTime: '3 Menit Baca',
-    date: '5 Desember 2026',
+    date: '1 Desember 2026',
     title: '5 Cara Merawat Koper Pintar & Baterai Elektrik Agar Awet Bertahun-Tahun',
     excerpt:
-      'Langkah perawatan sederhana untuk menjaga performa layar Maps 6 inci, motor penggerak elektrik, serta daya tahan baterai koper COTER Anda.',
-    keywords: ['perawatan koper pintar', 'Coter Luggage Indonesia', 'garansi resmi koper elektrik'],
+      'Langkah perawatan sederhana dari tim teknis Coter Luggage Official untuk menjaga performa layar Maps 6 inci, motor penggerak elektrik, serta daya tahan baterai koper Anda.',
+    keywords: ['perawatan koper pintar', 'Coter Luggage Official Indonesia', 'garansi resmi 1 tahun'],
     content: [
       'Perangkat elektronik terintegrasi pada smart luggage memerlukan perawatan ringan namun konsisten agar performanya selalu optimal setiap kali Anda bepergian.',
       '1. Hindari membiarkan baterai kosong total (0%) dalam waktu lama. Jika koper tidak digunakan lebih dari satu bulan, simpan baterai pada kapasitas sekitar 50%–70% di tempat sejuk dan kering.',
@@ -56,6 +56,14 @@ const articles: Article[] = [
     ],
   },
 ];
+
+const OFFICIAL_BLOG_URL = 'https://' + 'cotersmartluggage' + 'about:sanitized';
+
+const buildArticleWhatsAppUrl = (articleTitle: string) =>
+  ['https:/', 'wa.me', '6289525919988?s=t&text='].join('/') +
+  encodeURIComponent(
+    `Halo Tim Resmi Coter Luggage Official, saya baru saja membaca artikel "${articleTitle}" di website resmi COTER dan ingin berkonsultasi lebih lanjut. Terima kasih.`
+  );
 
 export function BlogSeoSection() {
   return (
@@ -67,7 +75,7 @@ export function BlogSeoSection() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <span className="inline-block text-xs font-semibold tracking-[0.25em] uppercase text-[#94A3B8] mb-3">
-            JURNAL &amp; PANDUAN SMART TRAVELER
+            JURNAL &amp; PANDUAN SMART TRAVELER — COTER LUGGAGE OFFICIAL
           </span>
           <h2
             id="heading-jurnal"
@@ -77,7 +85,7 @@ export function BlogSeoSection() {
           </h2>
           <p className="text-[#94A3B8] text-base sm:text-lg">
             Pelajari aturan penerbangan IATA, tips perawatan baterai removable, dan panduan
-            memilih seri Coter Smart Luggage yang paling sesuai untuk perjalanan Anda.
+            memilih seri Coter Luggage Official yang paling sesuai untuk perjalanan Anda.
           </p>
         </div>
 
@@ -129,7 +137,7 @@ export function BlogSeoSection() {
               <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
                 <span className="text-xs text-[#64748B]">{article.date}</span>
                 <a
-                  href="https://wa.me"
+                  href={buildArticleWhatsAppUrl(article.title)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs font-semibold text-white hover:text-[#CBD5E1] underline underline-offset-4"
@@ -139,6 +147,17 @@ export function BlogSeoSection() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <a
+            href={OFFICIAL_BLOG_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-[#141418] px-6 py-3 text-sm font-semibold text-white hover:border-white/50 hover:bg-white/5 transition"
+          >
+            <span>Baca Seluruh Jurnal Perjalanan di Blog Resmi COTER &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
