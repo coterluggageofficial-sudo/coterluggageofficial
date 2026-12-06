@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BRAND_INFO } from '../data/coterData';
-import { buildWhatsAppUrl } from '../utils/coterLogic';
 import { ResilientImage } from './ResilientImage';
 
 const NAV_LINKS = [
@@ -9,6 +8,7 @@ const NAV_LINKS = [
   { href: '#koleksi', label: 'Koleksi Koper' },
   { href: '#teknologi', label: 'Teknologi & Fitur' },
   { href: '#simulasi', label: 'Simulasi Pintar' },
+  { href: '#tim-resmi', label: 'Tim Resmi' },
   { href: '#faq', label: 'FAQ' },
   { href: '#kontak', label: 'Kontak' },
 ];
@@ -38,7 +38,7 @@ export function Navbar() {
         {/* Zone 2: Desktop Navigation Links */}
         <nav
           aria-label="Navigasi Utama"
-          className="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium text-slate-300"
+          className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-slate-300"
         >
           {NAV_LINKS.map((item) => (
             <a
@@ -54,9 +54,7 @@ export function Navbar() {
         {/* Zone 3: Single Primary Action + Mobile Toggle */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href={buildWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#pemesanan-resmi"
             className="whitespace-nowrap shrink-0 rounded-lg bg-gradient-to-r from-[#F8FAFC] via-[#E2E8F0] to-[#CBD5E1] px-4 py-2 text-xs sm:text-sm font-semibold text-[#0A0A0C] transition-transform duration-150 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             Pesan Sekarang
