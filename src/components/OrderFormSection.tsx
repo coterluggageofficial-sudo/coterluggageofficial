@@ -115,10 +115,10 @@ export function OrderFormSection() {
   const totalAmount = cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const hasExclusiveItem = cart.some((item) => item.series === 'exclusive');
 
-    const [liveCoords, setLiveCoords] = useState<string | null>(null);
+  const [liveCoords, setLiveCoords] = useState<string | null>(null);
   const [locatingGps, setLocatingGps] = useState<boolean>(false);
 
-  const mapsBase = ['https', '://', 'https://google.com', '/maps'].join('');
+  const mapsBase = 'https://google.com';
   const mapsSearchQuery = liveCoords
     ? `${mapsBase}?q=${liveCoords}`
     : shippingAddress.trim()
