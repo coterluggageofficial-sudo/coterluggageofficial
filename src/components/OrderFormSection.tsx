@@ -322,6 +322,7 @@ export function OrderFormSection() {
                   2. Pilih Warna
                 </label>
                 <select
+                  aria-label="Pilih Warna Koper"
                   value={selectedColor}
                   onChange={(e) => setSelectedColor(e.target.value)}
                   className="w-full rounded-xl bg-[#0E0E12] border border-white/20 px-4 py-3.5 text-base text-white focus:outline-none focus:border-white"
