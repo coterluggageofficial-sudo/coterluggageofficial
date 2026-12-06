@@ -29,7 +29,7 @@ const articles: Article[] = [
     id: 'perbandingan-koper-gps-maps-dan-koper-motor-mini',
     category: 'Panduan Memilih',
     readTime: '5 Menit Baca',
-    date: '1 Desember 2026',
+    date: '2 Desember 2026',
     title: 'COTER Premium vs COTER Exclusive: Mana Koper Pintar Terbaik untuk Gaya Perjalanan Anda?',
     excerpt:
       'Ketahui perbedaan detail antara koper pintar layar Maps 6 inci dan koper skuter elektrik yang bisa dikendarai untuk mengejar jadwal transit bandara.',
@@ -44,7 +44,7 @@ const articles: Article[] = [
     id: 'tips-merawat-koper-pintar-dan-baterai-lithium',
     category: 'Perawatan Produk',
     readTime: '3 Menit Baca',
-    date: '1 Desember 2026',
+    date: '3 Desember 2026',
     title: '5 Cara Merawat Koper Pintar & Baterai Elektrik Agar Awet Bertahun-Tahun',
     excerpt:
       'Langkah perawatan sederhana dari tim teknis Coter Luggage Official untuk menjaga performa layar Maps 6 inci, motor penggerak elektrik, serta daya tahan baterai koper Anda.',
