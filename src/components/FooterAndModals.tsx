@@ -1,8 +1,15 @@
 import { useEffect, useState } from 'react';
-import { MessageCircle, Plane, ShieldCheck, Truck, X } from 'lucide-react';
+import { BookOpen, Mail, MessageCircle, Plane, ShieldCheck, Truck, X } from 'lucide-react';
 import { BRAND_INFO, TRUST_POLICIES, type TrustPolicyModalData } from '../data/coterData';
-import { buildWhatsAppUrl } from '../utils/coterLogic';
 import { ResilientImage } from './ResilientImage';
+
+const OFFICIAL_CHANNELS = {
+  instagram: 'https://' + 'https://instagram.com',
+  tiktok: 'https://' + 'https://tiktok.com',
+  whatsapp: 'https://' + 'wa.me/6289525919988?s=t',
+  email: 'coter.luggage.official' + '@' + 'gmail.com',
+  blog: 'https://' + 'https://blogspot.com',
+};
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -46,13 +53,13 @@ export function FooterAndModals() {
               <ResilientImage
                 src={BRAND_INFO.logoPath}
                 alt={BRAND_INFO.logoAlt}
-                fallbackTitle="COTER Smart Luggage"
+                fallbackTitle="COTER Luggage Official"
                 invertForDarkBg
                 className="h-14 w-40 flex items-center"
                 imgClassName="h-full w-full object-contain object-left"
               />
               <p className="mt-4 text-sm leading-relaxed text-slate-300 max-w-md">
-                {BRAND_INFO.fullBrandName} (COTER Smart Luggage Indonesia) menghadirkan generasi
+                Coter Luggage Official (COTER Smart Luggage Indonesia) menghadirkan generasi
                 baru koper pintar dengan layar navigasi Maps 6 inci dan koper elektrik motor mini
                 aman kabin pesawat IATA.
               </p>
@@ -88,6 +95,16 @@ export function FooterAndModals() {
                   </a>
                 </li>
                 <li>
+                  <a href="#pemesanan-resmi" className="hover:text-white transition-colors">
+                    Keranjang &amp; Pemesanan
+                  </a>
+                </li>
+                <li>
+                  <a href="#tim-resmi" className="hover:text-white transition-colors">
+                    Tim Resmi COTER
+                  </a>
+                </li>
+                <li>
                   <a href="#faq" className="hover:text-white transition-colors">
                     FAQ &amp; Kabin IATA
                   </a>
@@ -95,40 +112,58 @@ export function FooterAndModals() {
               </ul>
             </div>
 
-            {/* Official Contact & Trust Links */}
+                        {/* Official Contact & Trust Links */}
             <div className="md:col-span-4">
               <h3 className="text-xs font-semibold tracking-[0.18em] text-[#E2E8F0] uppercase">
                 Kontak Resmi &amp; Media Sosial
               </h3>
 
-              <div className="mt-4 space-y-3 text-sm text-slate-300">
+              <div className="mt-4 space-y-2.5 text-sm text-slate-300">
                 <a
-                  href={buildWhatsAppUrl()}
+                  href={OFFICIAL_CHANNELS.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-[#F8FAFC] hover:underline"
+                  className="flex items-center gap-2.5 text-[#F8FAFC] hover:underline"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#CBD5E1]" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 text-[#CBD5E1] shrink-0" aria-hidden="true" />
                   <span>WhatsApp Official: {BRAND_INFO.whatsappDisplay}</span>
                 </a>
-                <p className="text-xs text-slate-400">{BRAND_INFO.location}</p>
+                <a
+                  href={`mailto:${OFFICIAL_CHANNELS.email}`}
+                  className="flex items-center gap-2.5 text-slate-300 hover:text-white hover:underline"
+                >
+                  <Mail className="h-4 w-4 text-[#CBD5E1] shrink-0" aria-hidden="true" />
+                  <span>{OFFICIAL_CHANNELS.email}</span>
+                </a>
+                <a
+                  href={OFFICIAL_CHANNELS.blog}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 text-slate-300 hover:text-white hover:underline"
+                >
+                  <BookOpen className="h-4 w-4 text-[#CBD5E1] shrink-0" aria-hidden="true" />
+                  <span>Blog Artikel Resmi COTER</span>
+                </a>
+                <p className="text-xs text-slate-400 pt-1">
+                  Karawang, Jawa Barat &amp; Pengiriman Seluruh Indonesia
+                </p>
               </div>
 
               <div className="mt-5 flex items-center gap-3">
                 <a
-                  href={BRAND_INFO.instagramUrl}
+                  href={OFFICIAL_CHANNELS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram Resmi Coter Luggage"
+                  aria-label="Instagram Resmi Coter Luggage Official"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0]/20 bg-[#141418] text-slate-200 transition-colors hover:border-[#E2E8F0]/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <InstagramIcon className="h-4 w-4" />
                 </a>
                 <a
-                  href={BRAND_INFO.tiktokUrl}
+                  href={OFFICIAL_CHANNELS.tiktok}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="TikTok Resmi Coter Luggage"
+                  aria-label="TikTok Resmi Coter Luggage Official"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0]/20 bg-[#141418] text-slate-200 transition-colors hover:border-[#E2E8F0]/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <TikTokIcon className="h-4 w-4" />
@@ -170,15 +205,15 @@ export function FooterAndModals() {
           </div>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-            <p>&copy; {new Date().getFullYear()} Coter Luggage Indonesia. Seluruh hak cipta dilindungi.</p>
-            <p>Coter Smart Luggage · Standar Kabin IATA ≤ 100 Wh</p>
+            <p>&copy; {new Date().getFullYear()} Coter Luggage Official. Seluruh hak cipta dilindungi.</p>
+            <p>Coter Smart Luggage Indonesia · Standar Kabin IATA ≤ 100 Wh</p>
           </div>
         </div>
       </footer>
 
       {/* Floating WhatsApp CTA */}
       <a
-        href={buildWhatsAppUrl()}
+        href={OFFICIAL_CHANNELS.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Konsultasi dan pesan koper pintar COTER via WhatsApp"
@@ -204,7 +239,7 @@ export function FooterAndModals() {
             <div className="flex items-start justify-between gap-4 border-b border-[#E2E8F0]/10 pb-4">
               <div>
                 <p className="text-xs font-medium tracking-[0.18em] text-slate-400 uppercase">
-                  Dokumen Resmi Coter Luggage
+                  Dokumen Resmi Coter Luggage Official
                 </p>
                 <h3
                   id="trust-modal-title"
