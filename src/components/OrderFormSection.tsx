@@ -118,7 +118,7 @@ export function OrderFormSection() {
   const [liveCoords, setLiveCoords] = useState<string | null>(null);
   const [locatingGps, setLocatingGps] = useState<boolean>(false);
 
-  const mapsBase = 'https://google.com';
+  const mapsBase = 'https://maps.google.com';
   const mapsSearchQuery = liveCoords
     ? `${mapsBase}?q=${liveCoords}`
     : shippingAddress.trim()
