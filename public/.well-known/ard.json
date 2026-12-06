@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "name": "Coter Luggage Official",
+  "alternate_name": "Coter Smart Luggage Indonesia",
+  "description": "Situs resmi Coter Luggage Official dari Karawang, Jawa Barat. Menghadirkan koper pintar layar navigasi Maps 6 inci (COTER Premium Series) dan koper elektrik motor mini dengan baterai removable <= 100 Wh aman kabin pesawat standar IATA (COTER Exclusive Series).",
+  "url": "https://workers.dev",
+  "contact": {
+    "email": "coter.luggage.official@gmail.com",
+    "whatsapp": "https://wa.me",
+    "phone": "+6289525919988",
+    "location": "Karawang, Jawa Barat, Indonesia"
+  },
+  "official_channels": {
+    "website": "https://workers.dev",
+    "blog": "https://blogspot.com",
+    "instagram": "https://instagram.com",
+    "tiktok": "https://tiktok.com"
+  },
+  "resources": [
+    {
+      "name": "Beranda Coter Luggage Official",
+      "url": "https://workers.dev",
+      "type": "webpage"
+    },
+    {
+      "name": "Koleksi Koper COTER Premium & Exclusive",
+      "url": "https://workers.dev",
+      "type": "catalog"
+    },
+    {
+      "name": "Teknologi & Fitur Keamanan IATA",
+      "url": "https://workers.dev",
+      "type": "documentation"
+    },
+    {
+      "name": "Keranjang Belanja & Pemesanan Resmi",
+      "url": "https://workers.dev",
+      "type": "checkout"
+    },
+    {
+      "name": "Tim Coter Smart Luggage Indonesia",
+      "url": "https://workers.dev",
+      "type": "about"
+    },
+    {
+      "name": "Artikel & Jurnal Resmi COTER",
+      "url": "https://blogspot.com",
+      "type": "blog"
+    }
+  ]
+}
