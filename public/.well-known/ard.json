@@ -3,48 +3,48 @@
   "name": "Coter Luggage Official",
   "alternate_name": "Coter Smart Luggage Indonesia",
   "description": "Situs resmi Coter Luggage Official dari Karawang, Jawa Barat. Menghadirkan koper pintar layar navigasi Maps 6 inci (COTER Premium Series) dan koper elektrik motor mini dengan baterai removable <= 100 Wh aman kabin pesawat standar IATA (COTER Exclusive Series).",
-  "url": "https://workers.dev",
+  "url": "https://coterluggageofficial.coter-luggage-official.workers.dev/",
   "contact": {
     "email": "coter.luggage.official@gmail.com",
-    "whatsapp": "https://wa.me",
+    "whatsapp": "https://wa.me/6289525919988?s=t",
     "phone": "+6289525919988",
     "location": "Karawang, Jawa Barat, Indonesia"
   },
   "official_channels": {
-    "website": "https://workers.dev",
-    "blog": "https://blogspot.com",
-    "instagram": "https://instagram.com",
-    "tiktok": "https://tiktok.com"
+    "website": "https://coterluggageofficial.coter-luggage-official.workers.dev/",
+    "blog": "https://cotersmartluggage.blogspot.com/",
+    "instagram": "https://www.instagram.com/coter.luggage.official?bqrl=b3Q5dW96OTY4cTRy",
+    "tiktok": "https://www.tiktok.com/@coter.luggage?_r=1&_t=ZS-9Bh4KqzJYWK"
   },
   "resources": [
     {
       "name": "Beranda Coter Luggage Official",
-      "url": "https://workers.dev",
+      "url": "https://coterluggageofficial.coter-luggage-official.workers.dev/#beranda",
       "type": "webpage"
     },
     {
       "name": "Koleksi Koper COTER Premium & Exclusive",
-      "url": "https://workers.dev",
+      "url": "https://coterluggageofficial.coter-luggage-official.workers.dev/#koleksi",
       "type": "catalog"
     },
     {
       "name": "Teknologi & Fitur Keamanan IATA",
-      "url": "https://workers.dev",
+      "url": "https://coterluggageofficial.coter-luggage-official.workers.dev/#teknologi",
       "type": "documentation"
     },
     {
       "name": "Keranjang Belanja & Pemesanan Resmi",
-      "url": "https://workers.dev",
+      "url": "https://coterluggageofficial.coter-luggage-official.workers.dev/#pemesanan-resmi",
       "type": "checkout"
     },
     {
       "name": "Tim Coter Smart Luggage Indonesia",
-      "url": "https://workers.dev",
+      "url": "https://coterluggageofficial.coter-luggage-official.workers.dev/#tim-resmi",
       "type": "about"
     },
     {
       "name": "Artikel & Jurnal Resmi COTER",
-      "url": "https://blogspot.com",
+      "url": "https://cotersmartluggage.blogspot.com/",
       "type": "blog"
     }
   ]
