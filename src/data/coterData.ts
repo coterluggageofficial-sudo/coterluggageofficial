@@ -87,18 +87,18 @@ export interface QuizQuestion {
 
 export const BRAND_INFO = {
   brandName: 'COTER',
-  fullBrandName: 'Coter Luggage',
+  fullBrandName: 'Coter Luggage Official',
   tagline: 'SMART LUGGAGE. SMARTER JOURNEY.',
-  eyebrow: 'COTER SMART LUGGAGE INDONESIA',
+  eyebrow: 'COTER LUGGAGE OFFICIAL INDONESIA',
   logoPath: '/assets/aistudio/logo-coter.png_766fd2f6.jpeg',
   logoManualHint: '/images/logo-coter.png',
-  logoAlt: 'Logo COTER Smart Luggage',
+  logoAlt: 'Logo Coter Luggage Official',
   whatsappNumber: '6289525919988',
   whatsappDisplay: '0895-2591-9988',
   instagramUrl: 'https://www.instagram.com/coter.luggage.official?bqrl=b3Q5dW96OTY4cTRy',
   tiktokUrl: 'https://www.tiktok.com/@coter.luggage?_r=1&_t=ZS-9Bh4KqzJYWK',
   email: 'coter.luggage.official@gmail.com',
-  location: 'Jakarta & Pengiriman Seluruh Indonesia',
+  location: 'Karawang & Pengiriman Seluruh Indonesia',
 };
 
 export const HERO_DATA = {
@@ -233,7 +233,7 @@ export const PRODUCTS: ProductSeries[] = [
       height: 55,
       width: 36,
       depth: 25,
-      weightKg: 7.9,
+      weightKg: 9.4,
       capacityLiters: 28,
     },
     variants: [
@@ -282,7 +282,7 @@ export const TECH_FEATURES: TechFeatureItem[] = [
     seriesApplicability: 'Eksklusif pada COTER Exclusive Series',
     description:
       'Kendalikan laju perjalanan Anda dengan tuas akselerasi responsif dan sistem pengereman elektronik yang halus. Kursi berlapis busa kepadatan tinggi menopang postur tubuh dengan nyaman saat melintasi koridor terminal panjang.',
-    technicalNote: 'Rangka paduan aluminium · Kapasitas beban 110 kg · Lampu LED samping',
+    technicalNote: 'Rangka 6-Series Aviation-Grade Aluminum Alloy · Kapasitas beban 110 kg · Lampu LED samping',
     imageAlt: 'Detail setang kontrol akselerasi rem dan kursi ergonomis koper elektrik motor mini COTER Exclusive',
     iconKey: 'handlebar',
   },
@@ -341,7 +341,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
   {
     aspect: 'Kapasitas & Dimensi',
     premium: '38 Liter · 55 × 36 × 24 cm · Berat 4,1 kg',
-    exclusive: '28 Liter · 55 × 36 × 25 cm · Berat 7,9 kg (Beban hingga 110 kg)',
+    exclusive: '28 Liter · 55 × 36 × 25 cm · Berat 9,4 kg (Beban hingga 110 kg)',
   },
   {
     aspect: 'Rekomendasi Penggunaan',
@@ -377,7 +377,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'Pengiriman',
     question: 'Apakah Coter Luggage melayani pengiriman ke seluruh Indonesia dengan aman?',
     answer:
-      'Kami melayani pengiriman aman ke seluruh kota di Indonesia menggunakan kemasan pelindung berlapis (double-wall box & foam guard) serta asuransi pengiriman penuh. Pemesanan area Jabodetabek juga mendukung opsi pengiriman instan/kurir khusus setelah konfirmasi melalui WhatsApp resmi COTER.',
+      'Kami melayani pengiriman aman dari pusat operasional Karawang, Jawa Barat ke seluruh kota di Indonesia menggunakan kemasan pelindung berlapis (double-wall box & foam guard) serta asuransi pengiriman penuh. Pemesanan area Karawang & Jabodetabek juga mendukung opsi pengiriman instan/kurir khusus setelah konfirmasi melalui WhatsApp resmi COTER.',
   },
   {
     id: 'faq-warranty',
