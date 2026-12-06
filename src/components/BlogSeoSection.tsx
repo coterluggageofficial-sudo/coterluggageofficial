@@ -135,7 +135,7 @@ export function BlogSeoSection() {
               </div>
 
               <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-                <span className="text-xs text-[#64748B]">{article.date}</span>
+                <span className="text-xs text-[#94A3B8]">{article.date}</span>
                 <a
                   href={buildArticleWhatsAppUrl(article.title)}
                   target="_blank"
