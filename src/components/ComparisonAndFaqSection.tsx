@@ -33,9 +33,9 @@ const OFFICIAL_REGULATION_SOURCES = [
     detail: 'Standar resmi batas energi baterai lithium ≤ 100 Wh dan kewajiban baterai removable.',
   },
   {
-    title: 'FAA PackSafe — Smart Bags with Lithium Batteries (Otoritas Penerbangan Sipil)',
-    url: ['https', '://', 'www.faa.gov/hazmat/packsafe/smart-bags'].join(''),
-    detail: 'Prosedur resmi melepas baterai removable ke kabin saat bodi koper masuk bagasi tercatat.',
+    title: 'IATA Passenger Guidance — Lithium Batteries & Smart Bags (PDF Resmi)',
+    url: ['https', '://', 'www.iata.org/contentassets/6fea26dd84d24b26a7a1fd5788561d6e/passenger-lithium-battery.pdf'].join(''),
+    detail: 'Panduan resmi penumpang pesawat untuk melepas baterai removable ≤ 100 Wh ke kabin saat koper masuk bagasi tercatat.',
   },
 ];
 
