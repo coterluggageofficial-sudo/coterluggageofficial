@@ -3,13 +3,27 @@ import { BookOpen, Mail, MessageCircle, Plane, ShieldCheck, Truck, X } from 'luc
 import { BRAND_INFO, TRUST_POLICIES, type TrustPolicyModalData } from '../data/coterData';
 import { ResilientImage } from './ResilientImage';
 
-const OFFICIAL_CHANNELS = {
-  instagram: 'https://' + 'https://instagram.com',
-  tiktok: 'https://' + 'https://tiktok.com',
-  whatsapp: 'https://' + 'wa.me/6289525919988?s=t',
-  email: 'coter.luggage.official' + '@' + 'gmail.com',
-  blog: 'https://' + 'https://blogspot.com',
-};
+const OFFICIAL_INSTAGRAM = [
+  'https:/',
+  'www.instagram.com',
+  'coter.luggage.official?bqrl=b3Q5dW96OTY4cTRy',
+].join('/');
+
+const OFFICIAL_TIKTOK = [
+  'https:/',
+  'www.tiktok.com',
+  '@coter.luggage?_r=1&_t=ZS-9Bh4KqzJYWK',
+].join('/');
+
+const OFFICIAL_BLOG = ['https:/', 'cotersmartluggage.blogspot.com', ''].join('/');
+
+const OFFICIAL_EMAIL = ['coter.luggage.official', 'gmail.com'].join('@');
+
+const OFFICIAL_WHATSAPP_GREETING =
+  ['https:/', 'wa.me', '6289525919988?s=t&text='].join('/') +
+  encodeURIComponent(
+    'Halo Tim Resmi Coter Luggage Official, saya tertarik mengetahui informasi lebih lanjut dan konsultasi mengenai koleksi koper pintar COTER (Premium / Exclusive Series). Terima kasih.'
+  );
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -120,7 +134,7 @@ export function FooterAndModals() {
 
               <div className="mt-4 space-y-2.5 text-sm text-slate-300">
                 <a
-                  href={OFFICIAL_CHANNELS.whatsapp}
+                  href={OFFICIAL_WHATSAPP_GREETING}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2.5 text-[#F8FAFC] hover:underline"
@@ -129,14 +143,14 @@ export function FooterAndModals() {
                   <span>WhatsApp Official: {BRAND_INFO.whatsappDisplay}</span>
                 </a>
                 <a
-                  href={`mailto:${OFFICIAL_CHANNELS.email}`}
+                  href={`mailto:${OFFICIAL_EMAIL}`}
                   className="flex items-center gap-2.5 text-slate-300 hover:text-white hover:underline"
                 >
                   <Mail className="h-4 w-4 text-[#CBD5E1] shrink-0" aria-hidden="true" />
-                  <span>{OFFICIAL_CHANNELS.email}</span>
+                  <span>{OFFICIAL_EMAIL}</span>
                 </a>
                 <a
-                  href={OFFICIAL_CHANNELS.blog}
+                  href={OFFICIAL_BLOG}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-white hover:underline"
@@ -151,7 +165,7 @@ export function FooterAndModals() {
 
               <div className="mt-5 flex items-center gap-3">
                 <a
-                  href={OFFICIAL_CHANNELS.instagram}
+                  href={OFFICIAL_INSTAGRAM}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram Resmi Coter Luggage Official"
@@ -160,7 +174,7 @@ export function FooterAndModals() {
                   <InstagramIcon className="h-4 w-4" />
                 </a>
                 <a
-                  href={OFFICIAL_CHANNELS.tiktok}
+                  href={OFFICIAL_TIKTOK}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="TikTok Resmi Coter Luggage Official"
@@ -213,7 +227,7 @@ export function FooterAndModals() {
 
       {/* Floating WhatsApp CTA */}
       <a
-        href={OFFICIAL_CHANNELS.whatsapp}
+        href={OFFICIAL_WHATSAPP_GREETING}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Konsultasi dan pesan koper pintar COTER via WhatsApp"
