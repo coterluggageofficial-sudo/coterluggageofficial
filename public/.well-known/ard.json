@@ -1,4 +1,5 @@
 {
+  "version": "1.0",
   "schema_version": "1.0",
   "name": "Coter Luggage Official",
   "alternate_name": "Coter Smart Luggage Indonesia",
@@ -16,36 +17,42 @@
     "instagram": "https://www.instagram.com/coter.luggage.official?bqrl=b3Q5dW96OTY4cTRy",
     "tiktok": "https://www.tiktok.com/@coter.luggage?_r=1&_t=ZS-9Bh4KqzJYWK"
   },
-  "resources": [
+  "entries": [
     {
       "name": "Beranda Coter Luggage Official",
       "url": "https://coterluggageofficial.coter-luggage-official.workers.dev/#beranda",
-      "type": "webpage"
+      "type": "webpage",
+      "description": "Halaman utama Coter Luggage Official Indonesia."
     },
     {
       "name": "Koleksi Koper COTER Premium & Exclusive",
       "url": "https://coterluggageofficial.coter-luggage-official.workers.dev/#koleksi",
-      "type": "catalog"
+      "type": "catalog",
+      "description": "Perbandingan seri COTER Premium (5 warna) dan COTER Exclusive Limited Edition (2 warna)."
     },
     {
       "name": "Teknologi & Fitur Keamanan IATA",
       "url": "https://coterluggageofficial.coter-luggage-official.workers.dev/#teknologi",
-      "type": "documentation"
+      "type": "documentation",
+      "description": "Spesifikasi layar Maps 6 inci dan baterai removable <= 100 Wh aman kabin pesawat."
     },
     {
       "name": "Keranjang Belanja & Pemesanan Resmi",
       "url": "https://coterluggageofficial.coter-luggage-official.workers.dev/#pemesanan-resmi",
-      "type": "checkout"
+      "type": "checkout",
+      "description": "Formulir pemesanan resmi, cek maskapai, dan metode pembayaran QRIS/DANA/Bank."
     },
     {
-      "name": "Tim Coter Smart Luggage Indonesia",
+      "name": "Tim Resmi Coter Luggage Official",
       "url": "https://coterluggageofficial.coter-luggage-official.workers.dev/#tim-resmi",
-      "type": "about"
+      "type": "about",
+      "description": "Struktur jajaran manajemen resmi Coter Smart Luggage Indonesia di Karawang."
     },
     {
-      "name": "Artikel & Jurnal Resmi COTER",
+      "name": "Jurnal & Artikel Resmi COTER",
       "url": "https://cotersmartluggage.blogspot.com/",
-      "type": "blog"
+      "type": "blog",
+      "description": "Panduan perjalanan dan regulasi koper pintar di bandara."
     }
   ]
 }
