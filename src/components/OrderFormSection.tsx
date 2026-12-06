@@ -115,10 +115,39 @@ export function OrderFormSection() {
   const totalAmount = cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const hasExclusiveItem = cart.some((item) => item.series === 'exclusive');
 
-  const mapsBase = 'https://' + 'https://google.com';
-  const mapsSearchQuery = shippingAddress.trim()
-    ? mapsBase + '/search/?api=1&query=' + encodeURIComponent(shippingAddress)
+    const [liveCoords, setLiveCoords] = useState<string | null>(null);
+  const [locatingGps, setLocatingGps] = useState<boolean>(false);
+
+  const mapsBase = ['https', '://', 'https://google.com', '/maps'].join('');
+  const mapsSearchQuery = liveCoords
+    ? `${mapsBase}?q=${liveCoords}`
+    : shippingAddress.trim()
+    ? `${mapsBase}/search/?api=1&query=${encodeURIComponent(shippingAddress)}`
     : mapsBase;
+
+  const handleDetectLiveLocation = () => {
+    if (!navigator.geolocation) {
+      window.open(mapsSearchQuery, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    setLocatingGps(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const coords = `${position.coords.latitude.toFixed(6)},${position.coords.longitude.toFixed(6)}`;
+        setLiveCoords(coords);
+        setLocatingGps(false);
+        if (!shippingAddress.trim()) {
+          setShippingAddress(`Titik GPS Terdeteksi: ${coords} (Lengkapi patokan/no. rumah)`);
+        }
+        window.open(`${mapsBase}?q=${coords}`, '_blank', 'noopener,noreferrer');
+      },
+      () => {
+        setLocatingGps(false);
+        window.open(mapsSearchQuery, '_blank', 'noopener,noreferrer');
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  };
 
   const currentPaymentObj =
     paymentChannels.find((p) => p.id === selectedPayment) || paymentChannels[0];
@@ -404,14 +433,18 @@ export function OrderFormSection() {
                   <label className="block text-sm font-semibold text-white">
                     6. Alamat Lengkap Pengiriman (Jalan, RT/RW, Kecamatan, Kota, Kode Pos)
                   </label>
-                  <a
-                    href={mapsSearchQuery}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-semibold text-white underline underline-offset-4 hover:text-[#CBD5E1]"
+                <button
+                    type="button"
+                    onClick={handleDetectLiveLocation}
+                    className="text-xs font-semibold text-white underline underline-offset-4 hover:text-[#CBD5E1] cursor-pointer"
                   >
-                    Tandai Titik di Google Maps ↗
-                  </a>
+                    {locatingGps
+                      ? 'Mendeteksi GPS Anda...'
+                      : liveCoords
+                      ? `✓ Lokasi GPS Terkunci (${liveCoords}) ↗`
+                      : 'Deteksi Lokasi Live di Google Maps ↗'}
+                  </button>  
+                  
                 </div>
                 <textarea
                   rows={2}
@@ -565,6 +598,3 @@ export function OrderFormSection() {
     </section>
   );
 }
-
-
-                  
