@@ -357,4 +357,11 @@ export function MemberAuthModal({
           </>
         )}
 
-        <div className="mt-5 flex items-center gap-2 border-t border-[#E2E8F0]/10 pt-3 text-[11px] text-slate-400">
+              <div className="mt-5 flex items-center gap-2 border-t border-[#E2E8F0]/10 pt-3 text-[11px] text-slate-400">
+          <ShieldCheck className="h-4 w-4 text-[#CBD5E1] shrink-0" />
+          <span>Keanggotaan resmi Coter Luggage Official · Prioritas layanan garansi &amp; rilis edisi terbatas.</span>
+        </div>
+      </div>
+    </div>
+  );
+}
