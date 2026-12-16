@@ -28,7 +28,7 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[#E2E8F0]/10 bg-[#0A0A0C]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:gap-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:gap-6 lg:px-8">
           {/* Zone 1: Brand Logo */}
           <a
             href="#beranda"
@@ -40,7 +40,7 @@ export function Navbar() {
               alt={BRAND_INFO.logoAlt}
               fallbackTitle="COTER"
               invertForDarkBg
-              className="h-10 w-28 sm:h-11 sm:w-32 flex items-center"
+              className="h-9 w-20 sm:h-11 sm:w-28 md:w-32 flex items-center"
               imgClassName="h-full w-full object-contain object-left"
             />
           </a>
@@ -62,11 +62,12 @@ export function Navbar() {
           </nav>
 
           {/* Zone 3: Member Login + Primary Action + Mobile Toggle */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setMemberModalOpen(true)}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#E2E8F0]/25 bg-[#141418] px-3 py-2 text-xs sm:text-sm font-medium text-[#E2E8F0] transition-colors hover:border-[#E2E8F0]/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2E8F0]"
+              aria-label={currentUser ? currentUser.name.split(' ')[0] : 'Member'}
+              className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#E2E8F0]/25 bg-[#141418] px-2.5 py-2 sm:px-3 text-xs sm:text-sm font-medium text-[#E2E8F0] transition-colors hover:border-[#E2E8F0]/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2E8F0]"
             >
               <User className="h-4 w-4 text-[#CBD5E1]" aria-hidden="true" />
               <span>{currentUser ? currentUser.name.split(' ')[0] : 'Member'}</span>
@@ -74,9 +75,10 @@ export function Navbar() {
 
             <a
               href="#pemesanan-resmi"
-              className="whitespace-nowrap shrink-0 rounded-lg bg-gradient-to-r from-[#F8FAFC] via-[#E2E8F0] to-[#CBD5E1] px-4 py-2 text-xs sm:text-sm font-semibold text-[#0A0A0C] transition-transform duration-150 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex min-h-[40px] items-center whitespace-nowrap shrink-0 rounded-lg bg-gradient-to-r from-[#F8FAFC] via-[#E2E8F0] to-[#CBD5E1] px-3 py-2 sm:px-4 text-xs sm:text-sm font-semibold text-[#0A0A0C] transition-transform duration-150 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              Pesan Sekarang
+              <span className="sm:hidden">Pesan</span>
+              <span className="hidden sm:inline">Pesan Sekarang</span>
             </a>
 
             <button
