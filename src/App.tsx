@@ -9,6 +9,7 @@ import { OfficialTeamSection } from './components/OfficialTeamSection';
 import { BlogSeoSection } from './components/BlogSeoSection';
 import { ComparisonAndFaqSection } from './components/ComparisonAndFaqSection';
 import { FooterAndModals } from './components/FooterAndModals';
+import { CoterAiAssistant } from './components/CoterAiAssistant';
 
 export default function App() {
   const [selectedColors, setSelectedColors] = useState<Record<'premium' | 'exclusive', string>>({
@@ -48,6 +49,7 @@ export default function App() {
         <ComparisonAndFaqSection />
       </main>
       <FooterAndModals />
+      <CoterAiAssistant />
     </div>
   );
 }
