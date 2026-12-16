@@ -25,15 +25,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0C] text-[#F1F5F9]">
-      <style>{`
-        @media (max-width: 640px) {
-          html { font-size: 16.5px; }
-          header img, nav img { height: 42px !important; width: auto !important; }
-          section { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
-          p { font-size: 0.96rem !important; line-height: 1.65 !important; }
-        }
-      `}</style>
+    <div className="min-h-screen overflow-x-hidden bg-[#0A0A0C] text-[#F1F5F9]">
       <Navbar />
       <main>
         <HeroSection />
